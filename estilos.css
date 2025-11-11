@@ -1,0 +1,401 @@
+/* --------- Reset / base --------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #0d0d0d, #1a1a1a);
+  color: #222;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* --------- INICIO (globos + gif) --------- */
+#inicio {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#globos-container {
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.globos {
+  width: 140vw; /* muy grandes para cubrir pantallas altas */
+  height: auto;
+  position: absolute;
+  top: -20vh; /* subidas un poco para cubrir más */
+  object-fit: cover;
+  transition: none;
+}
+
+.globos-izquierda { left: -18vw; transform: scaleX(-1); }
+.globos-derecha  { right: -18vw; }
+
+/* instrucción: solo gif centrado, sin texto */
+#instruccion {
+  position: absolute;
+  bottom: 220px; /* más hacia arriba */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  pointer-events: none;
+  text-align: center;
+}
+
+.flecha {
+  width: 500px;        /* más grande que 260px, ajusta según quieras */
+  max-width: 100%;      /* sigue siendo responsivo */
+  height: auto;
+  display: block;
+  margin: 4%;      /* centrado horizontal */
+  pointer-events: none;
+  animation: none;     /* quita la animación que hacía parpadear */
+  opacity: 1;          /* asegúrate de que esté completamente visible */
+}
+
+
+/* --------- INVITACIÓN (contenido) --------- */
+#invitacion {
+  position: relative;
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(to bottom, #0d0d0d, #1a1a1a);
+}
+
+/* portada: ocupa pantalla del celular */
+.imagen-principal {
+  width: 95%;
+  max-width: 480px;
+  height: auto;
+  display: block;
+  margin: 40px auto 25px auto;
+  border-radius: 20px;
+  object-fit: contain;
+}
+
+
+
+/* Contenido sin el "cuadro blanco" general, cada bloque separado */
+#carta {
+  width: 100%;
+  max-width: 520px;
+  padding: 22px 18px;
+  margin-top: -40px; /* para que el contenido quede justo bajo la portada */
+  display: block;
+}
+
+/* imagen que funciona como título (cumple.png) */
+.titulo-imagen {
+  display: block;
+  margin: 0 auto;         /* centrada */
+  margin-top: -100px;      /* súbela ajustando este valor */
+  width: 100%;             /* o el tamaño que quieras */
+}
+
+
+/* icono/titulo pequeño encima de cada bloque */
+.icono-titulo {
+  width: 100px;       /* tamaño — cámbialo (60px, 100px, etc.) */
+  display: block;
+  margin: 0 auto;
+  margin-top: -50px; /* súbelas — más negativo = más arriba */
+}
+
+
+/* bloques de información (sin fondo grande, limpios) */
+.info-bloque {
+  margin: 18px 0;
+  padding: 12px 6px;
+  text-align: center;
+  color: #333;
+}
+
+/* texto informativo */
+.texto-info {
+  margin: 6px 0 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #3b3b3b;
+}
+
+/* final WOW */
+#final-wow {
+  text-align: center;
+  margin: -30px 0 80px 0;
+  width: 100%;
+}
+
+#final-wow h2 {
+  font-size: 1.9rem;
+  margin: 0;
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brillo 3s infinite alternate;
+}
+
+/* brillo */
+@keyframes brillo {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.45); }
+}
+
+/* responsive tweaks */
+@media (max-width: 420px) {
+  .flecha { width: 200px; bottom: 160px; }
+  .titulo-imagen { width: 90%; max-width: 260px; }
+  .icono-titulo { width: 78%; max-width: 200px; }
+  #carta { padding: 16px 12px; margin-top: -28px; }
+  #instruccion { bottom: 160px; }
+}
+/* --- Ajuste de los íconos (lugar, fecha, regalo) --- */
+#carta {
+  margin-top: -40px; /* Sube todo el bloque de íconos más cerca de la imagen "cumple.png" */
+}
+
+/* Subimos solo los bloques de iconos (sin mover cumple.png) */
+.info-bloque {
+  margin-top: -70px; /* prueba entre -20 y -60 según qué tanto quieras subir */
+  text-align: center;
+}
+
+/* Añadimos espacio entre cada icono */
+.info-bloque + .info-bloque {
+  margin-top: 40px; /* espacio entre iconos, puedes ajustar */
+}
+
+
+.icono-titulo {
+  width: 85px;         /* tamaño más chico */
+  display: block;
+  margin: 0 auto;
+}
+
+.info-bloque p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+/* === CONTADOR LIMPIO Y CENTRADO === */
+.contador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 20px auto 30px auto;
+  font-family: "Quicksand", sans-serif;
+  position: relative;
+  z-index: 5;
+}
+
+.unidad {
+  text-align: center;
+  color: #222;
+}
+
+.unidad span {
+  font-size: 2rem;
+  font-weight: 700;
+  display: inline-block;
+  min-width: 70px;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  animation: smoothChange 1s ease-in-out;
+}
+
+.unidad p {
+  font-size: 0.9rem;
+  margin-top: 5px;
+  color: #fff;
+  opacity: 0.8;
+}
+
+/* animación solo del número, sin desaparecer cuadro */
+@keyframes smoothChange {
+  0% {
+    transform: translateY(6px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 420px) {
+  .contador {
+    gap: 12px;
+  }
+  .unidad span {
+    min-width: 60px;
+    font-size: 1.6rem;
+    padding: 8px 12px;
+  }
+}
+/* --- Estilos para fecha + "Falta..." + contador --- */
+.contador-contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Fecha arriba */
+.contador-fecha {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1rem;
+  margin: 0;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+/* Texto "Falta..." */
+.contador-titulo {
+  font-family: "Quicksand", sans-serif;
+  color: rgba(255,255,255,0.85);
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+/* Contador (cuadros blancos y números) */
+.contador {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.unidad {
+  text-align: center;
+}
+
+.unidad span {
+  display: inline-block;
+  min-width: 66px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;         /* cuadro blanco */
+  color: #1a1a1a;              /* número oscuro dentro del cuadro */
+  font-weight: 700;
+  font-size: 1.6rem;
+  font-family: "Quicksand", sans-serif;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform 220ms ease;
+}
+
+/* etiqueta pequeña (Días / Horas) */
+.unidad p {
+  margin: 6px 0 0 0;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Animación suave: solo mueve el número ligeramente al actualizar (sin desaparecer cuadro) */
+@keyframes numPop {
+  0%   { transform: translateY(-6px); opacity: 0.6; }
+  100% { transform: translateY(0);     opacity: 1;   }
+}
+/* === MAPA DE GOOGLE CENTRADO === */
+.mapa-contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 10px auto 0 auto;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.mapa-contenedor iframe {
+  width: 100%;
+  height: 220px;
+  border: none;
+}
+
+/* Botón "Ver mapa" */
+.boton-mapa {
+  display: inline-block;
+  margin-top: 12px;
+  background: #ffffff;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: "Quicksand", sans-serif;
+  padding: 10px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.boton-mapa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(255,255,255,0.3);
+}
+
+/* Ajuste solo para el icono de regalo */
+.regalo-bloque {
+  margin-top: 30px; /* o el valor que necesites, prueba entre 40 y 80 */
+}
+
+/* --- BOTÓN "Ver mapa" --- */
+.boton-mapa {
+  display: inline-block;
+  background-color: #e63946; /* rojo vibrante */
+  color: #ffffff; /* texto blanco */
+  padding: 10px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.95rem;
+  margin-top: 40px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+}
+
+.boton-mapa:hover {
+  background-color: #d62839; /* tono más oscuro al pasar el cursor */
+  transform: translateY(-2px);
+}
+
+.boton-mapa:active {
+  transform: scale(0.97);
+}
+.icono-regalos {
+  display: block;
+  margin: -20px auto 0;
+  width: 300px; /* tamaño grande */
+  max-width: 90%;
+}
+
+
+@keyframes flotando {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.icono-regalo {
+  margin-top: 140px; /* ajusta hasta que quede separado del botón */
+}

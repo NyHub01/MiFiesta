@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invitación de Cumpleaños 🎉</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SECCIÓN INICIO: globos fijos + gif -->
+  <section id="inicio">
+    <div id="globos-container" aria-hidden="true">
+      <img src="globos.png" class="globos globos-izquierda" alt="">
+      <img src="globos.png" class="globos globos-derecha" alt="">
+    </div>
+
+    <!-- GIF (solo la imagen, sin texto) -->
+    <div id="instruccion" aria-hidden="true">
+      <img src="desliza.gif" class="flecha" alt="Desliza hacia abajo">
+    </div>
+  </section>
+
+  <!-- SECCIÓN INVITACIÓN -->
+  <section id="invitacion">
+    <!-- portada a pantalla completa -->
+    <img src="primer.png" class="imagen-principal" alt="Portada">
+
+    <!-- contenido -->
+    <div id="carta">
+      <!-- título personalizado como imagen -->
+      <img src="cumple.png" class="titulo-imagen" alt="Título">
+
+      <div class="info-bloque doble">
+        <img src="fecha.png" class="icono-titulo" alt="Fecha">
+      
+        <!-- Bloque que contiene la fecha, texto "Falta..." y el contador -->
+        <div class="contador-contenedor">
+          <p class="contador-fecha">15 de noviembre de 2025</p>
+          <p class="contador-titulo">Falta...</p>
+      
+          <div id="contador" class="contador">
+            <div class="unidad">
+              <span id="dias">00</span>
+              <p>Días</p>
+            </div>
+            <div class="unidad">
+              <span id="horas">00</span>
+              <p>Horas</p>
+            </div>
+            <div class="unidad">
+              <span id="minutos">00</span>
+              <p>Min</p>
+            </div>
+            <div class="unidad">
+              <span id="segundos">00</span>
+              <p>Seg</p>
+            </div>
+          </div>
+        </div>
+      
+        <img src="lugar.png" class="icono-titulo" alt="Lugar">
+
+        <!-- Mapa centrado -->
+        <div class="mapa-contenedor">
+          <iframe 
+            src="https://www.google.com/maps?q=Alcatraz+6031+Valle+del+Topo+Chico&output=embed" 
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        
+        <!-- Botón que abre Google Maps -->
+        <a 
+          href="https://www.google.com/maps/search/?api=1&query=Alcatraz+6031+Valle+del+Topo+Chico" 
+          target="_blank" 
+          class="boton-mapa">
+          Ver mapa
+        </a>              
+
+       <!-- bloque Regalo -->
+<div class="info-bloque">
+  <img src="regalo.png" class="icono-titulo icono-regalo" alt="Regalo">
+  <img src="regalos.png" class="icono-regalos" alt="Iconos de regalos">
+</div>
+    </div>
+
+    <!-- final WOW -->
+    <div id="final-wow" aria-hidden="false">
+      <h2>✨ ¡Te espero con mucha ilusión! ✨</h2>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
